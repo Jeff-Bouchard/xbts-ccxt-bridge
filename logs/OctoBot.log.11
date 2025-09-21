@@ -1,0 +1,299 @@
+2025-09-20 08:46:52 INFO   OctoBot Launcher     cli.py:313      Version : 2.0.12
+2025-09-20 08:46:52 INFO   OctoBot Launcher     cli.py:99       Running self-hosted OctoBot on Windows:10:AMD64 with binary [Python 3.11.9]
+2025-09-20 08:46:52 DEBUG  sentry_tracker       logging_util.py:183      Error tracker disabled
+2025-09-20 08:46:52 INFO   OctoBot Launcher     cli.py:116      Loading config files...
+2025-09-20 08:46:52 INFO   Configuration        logging_util.py:192      Using Market making_(copy) profile.
+2025-09-20 08:46:52 INFO   OctoBot Launcher     cli.py:85       Disclaimer accepted by user.
+2025-09-20 08:46:52 DEBUG  IdentifiersProvider  logging_util.py:183      Using Production Community environment.
+2025-09-20 08:46:53 INFO   OctoBot Launcher     cli.py:228      No authenticated community account
+2025-09-20 08:46:55 INFO   telethon.crypto.libssl libssl.py:79       Failed to load SSL library: <class 'OSError'> (no library called "ssl" found)
+2025-09-20 08:46:55 INFO   telethon.crypto.aes  aes.py:25       cryptg module not installed and libssl not found, falling back to (slower) Python encryption
+2025-09-20 08:46:56 DEBUG  Commands             logging_util.py:183      OctoBot tentacles are up to date.
+2025-09-20 08:46:57 DEBUG  OctoBotChannel       logging_util.py:183      Consumer started for subject: * action: * [OctoBotChannelConsumer with callback: octobot_channel_callback]
+2025-09-20 08:46:57 DEBUG  OctoBotChannel       logging_util.py:183      Consumer started for subject: * action: ['exchange'] [OctoBotChannelConsumer with callback: octobot_channel_callback]
+2025-09-20 08:46:57 DEBUG  OctoBotChannel       logging_util.py:183      Consumer started for subject: * action: ['evaluator'] [OctoBotChannelConsumer with callback: octobot_channel_callback]
+2025-09-20 08:46:57 DEBUG  OctoBotChannel       logging_util.py:183      Consumer started for subject: * action: ['interface', 'notification', 'service_feed', 'start_service_feed', 'exchange_registration'] [OctoBotChannelConsumer with callback: octobot_channel_callback]
+2025-09-20 08:46:57 INFO   OctoBot              logging_util.py:192      Starting OctoBot with simulated trader on binance[spot] trading BTC/USDC with MarketMakingTradingMode and using bot_id: 31825345-8d88-4f48-8a32-dfad79730ee4
+2025-09-20 08:46:57 DEBUG  CommunityAuthentication logging_util.py:183      Refreshing user session
+2025-09-20 08:46:57 INFO   CommunityAuthentication logging_util.py:192      Login aborted: no authenticated session: No error code
+2025-09-20 08:46:58 DEBUG  OctoBotChannel       logging_util.py:183      Consumer started for subject: ['notification', 'error'] action: * [OctoBotChannelConsumer with callback: octobot_channel_callback]
+2025-09-20 08:46:58 DEBUG  EvaluatorProducer    logging_util.py:183      Pausing...
+2025-09-20 08:46:58 DEBUG  MatrixChannel        logging_util.py:183      Consumer started for : [matrix_id=*, cryptocurrency=*, symbol=*, time_frame=*, evaluator_name=*, exchange_name=*, evaluator_type=*]
+2025-09-20 08:46:58 DEBUG  ExchangeProducer     logging_util.py:183      Pausing...
+2025-09-20 08:46:58 DEBUG  ServiceFeedProducer  logging_util.py:183      Pausing...
+2025-09-20 08:46:58 DEBUG  InterfaceProducer    logging_util.py:183      Pausing...
+2025-09-20 08:46:58 DEBUG  SystemResourcesWatcher logging_util.py:183      Starting system resources watcher
+2025-09-20 08:46:58 DEBUG  ProfileSynchronizer  logging_util.py:183      Profile synch loop disabled
+2025-09-20 08:46:58 INFO   CCXTConnector[binance] logging_util.py:192      Creating unauthenticated binance SPOT exchange with ccxt in version 4.4.85
+2025-09-20 08:46:58 INFO   CCXTConnector[binance] logging_util.py:192      Loading binance spot exchange markets
+2025-09-20 08:46:58 INFO   WebService           logging_util.py:192      Interface successfully initialized and accessible at: http://192.168.2.19:5001.
+2025-09-20 08:46:58 DEBUG  NotificationChannelProducer logging_util.py:183      Pausing...
+2025-09-20 08:46:58 DEBUG  NotificationChannelProducer logging_util.py:183      Resuming...
+2025-09-20 08:46:58 DEBUG  WebNotifier          logging_util.py:183      Registered as notification consumer
+2025-09-20 08:46:58 DEBUG  OctoBot Channel      logging_util.py:183      OCTOBOT_CHANNEL : SUBJECT = notification || ACTION = service_feed || DATA = {'instance': <tentacles.Services.Services_feeds.google_service_feed.google_feed.GoogleServiceFeed object at 0x000001C629C1AD10>} 
+2025-09-20 08:46:58 DEBUG  OctoBot Channel      logging_util.py:183      OCTOBOT_CHANNEL : SUBJECT = notification || ACTION = service_feed || DATA = {'instance': <tentacles.Services.Services_feeds.reddit_service_feed.reddit_feed.RedditServiceFeed object at 0x000001C629C1AE50>} 
+2025-09-20 08:46:58 DEBUG  OctoBot Channel      logging_util.py:183      OCTOBOT_CHANNEL : SUBJECT = notification || ACTION = service_feed || DATA = {'instance': <tentacles.Services.Services_feeds.telegram_api_service_feed.telegram_api_feed.TelegramApiServiceFeed object at 0x000001C629C0F510>} 
+2025-09-20 08:46:58 DEBUG  OctoBot Channel      logging_util.py:183      OCTOBOT_CHANNEL : SUBJECT = notification || ACTION = service_feed || DATA = {'instance': <tentacles.Services.Services_feeds.telegram_service_feed.telegram_feed.TelegramServiceFeed object at 0x000001C629C0E690>} 
+2025-09-20 08:46:58 DEBUG  OctoBot Channel      logging_util.py:183      OCTOBOT_CHANNEL : SUBJECT = notification || ACTION = service_feed || DATA = {'instance': <tentacles.Services.Services_feeds.trading_view_service_feed.trading_view_feed.TradingViewServiceFeed object at 0x000001C629C04DD0>} 
+2025-09-20 08:46:58 DEBUG  OctoBot Channel      logging_util.py:183      OCTOBOT_CHANNEL : SUBJECT = notification || ACTION = interface || DATA = {'instance': <tentacles.Services.Interfaces.web_interface.web.WebInterface object at 0x000001C629BFE690>} 
+2025-09-20 08:46:58 DEBUG  OctoBot Channel      logging_util.py:183      OCTOBOT_CHANNEL : SUBJECT = notification || ACTION = notification || DATA = {'instance': <tentacles.Services.Notifiers.web_notifier.web.WebNotifier object at 0x000001C629C04050>} 
+2025-09-20 08:46:58 DEBUG  WebNotifier          logging_util.py:183      Publishing notification: [Notification] title: , text: OctoBot 2.0.12 is starting ..., level: NotificationLevel.INFO, markdown_format: ITALIC, category: global-info, linked_notification: None
+2025-09-20 08:47:01 DEBUG  SystemResourcesWatcher logging_util.py:183      Used system resources: 88.4% CPU, 9.66 GB in RAM (56.4% of total including 0.222756864 GB from this process). 
+2025-09-20 08:47:03 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for . Untriggered children: ['binance']
+2025-09-20 08:47:03 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for . Untriggered children: ['binance']
+2025-09-20 08:47:03 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance. Untriggered children: ['balance']
+2025-09-20 08:47:03 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance. Untriggered children: ['balance']
+2025-09-20 08:47:03 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance. Untriggered children: ['balance', 'profitability']
+2025-09-20 08:47:03 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance. Untriggered children: ['balance', 'profitability']
+2025-09-20 08:47:03 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance. Untriggered children: ['balance', 'profitability', 'orders']
+2025-09-20 08:47:03 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance. Untriggered children: ['balance', 'profitability', 'orders']
+2025-09-20 08:47:03 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance|orders. Untriggered children: ['BTC/USDC']
+2025-09-20 08:47:03 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance|orders. Untriggered children: ['BTC/USDC']
+2025-09-20 08:47:03 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance. Untriggered children: ['balance', 'profitability', 'orders', 'trades']
+2025-09-20 08:47:03 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance. Untriggered children: ['balance', 'profitability', 'orders', 'trades']
+2025-09-20 08:47:03 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance|trades. Untriggered children: ['BTC/USDC']
+2025-09-20 08:47:03 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance|trades. Untriggered children: ['BTC/USDC']
+2025-09-20 08:47:03 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance. Untriggered children: ['balance', 'profitability', 'orders', 'trades', 'candles']
+2025-09-20 08:47:03 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance. Untriggered children: ['balance', 'profitability', 'orders', 'trades', 'candles']
+2025-09-20 08:47:03 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance|candles. Untriggered children: ['BTC/USDC']
+2025-09-20 08:47:03 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance|candles. Untriggered children: ['BTC/USDC']
+2025-09-20 08:47:03 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance|candles|BTC/USDC. Untriggered children: ['1m']
+2025-09-20 08:47:03 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance|candles|BTC/USDC. Untriggered children: ['1m']
+2025-09-20 08:47:03 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance. Untriggered children: ['balance', 'profitability', 'orders', 'trades', 'candles', 'price']
+2025-09-20 08:47:03 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance. Untriggered children: ['balance', 'profitability', 'orders', 'trades', 'candles', 'price']
+2025-09-20 08:47:03 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance|price. Untriggered children: ['BTC/USDC']
+2025-09-20 08:47:03 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance|price. Untriggered children: ['BTC/USDC']
+2025-09-20 08:47:03 DEBUG  WebSocket - DefaultWebSocketExchange logging_util.py:183      binance's websocket is handling trades
+2025-09-20 08:47:03 DEBUG  WebSocket - DefaultWebSocketExchange logging_util.py:183      binance's websocket is not handling l1_book
+2025-09-20 08:47:03 DEBUG  WebSocket - DefaultWebSocketExchange logging_util.py:183      binance's websocket is not handling l2_book
+2025-09-20 08:47:03 DEBUG  WebSocket - DefaultWebSocketExchange logging_util.py:183      binance's websocket is not handling l3_book
+2025-09-20 08:47:03 DEBUG  WebSocket - DefaultWebSocketExchange logging_util.py:183      binance's websocket is not handling book_delta
+2025-09-20 08:47:03 DEBUG  WebSocket - DefaultWebSocketExchange logging_util.py:183      binance's websocket is not handling book_ticker
+2025-09-20 08:47:03 DEBUG  WebSocket - DefaultWebSocketExchange logging_util.py:183      binance's websocket is not handling open_interest
+2025-09-20 08:47:03 DEBUG  WebSocket - DefaultWebSocketExchange logging_util.py:183      binance's websocket is not handling mini_ticker
+2025-09-20 08:47:03 DEBUG  WebSocket - DefaultWebSocketExchange logging_util.py:183      binance's websocket is handling ticker
+2025-09-20 08:47:03 DEBUG  WebSocket - DefaultWebSocketExchange logging_util.py:183      binance's websocket is not handling funding
+2025-09-20 08:47:03 DEBUG  WebSocket - DefaultWebSocketExchange logging_util.py:183      binance's websocket is not handling mark_price
+2025-09-20 08:47:03 DEBUG  WebSocket - DefaultWebSocketExchange logging_util.py:183      binance's websocket is not handling volume
+2025-09-20 08:47:03 DEBUG  WebSocket - DefaultWebSocketExchange logging_util.py:183      binance's websocket is not handling liquidations
+2025-09-20 08:47:03 DEBUG  WebSocket - DefaultWebSocketExchange logging_util.py:183      binance's websocket is not handling futures_index
+2025-09-20 08:47:03 DEBUG  WebSocket - DefaultWebSocketExchange logging_util.py:183      binance's websocket is handling candle
+2025-09-20 08:47:03 DEBUG  WebSocket - DefaultWebSocketExchange logging_util.py:183      binance's websocket is handling kline
+2025-09-20 08:47:03 DEBUG  WebSocket - DefaultWebSocketExchange logging_util.py:183      binance's websocket is not handling position
+2025-09-20 08:47:03 DEBUG  WebSocket - DefaultWebSocketExchange logging_util.py:183      binance's websocket is not handling portfolio
+2025-09-20 08:47:03 DEBUG  WebSocket - DefaultWebSocketExchange logging_util.py:183      binance's websocket is not handling trade
+2025-09-20 08:47:03 DEBUG  WebSocket - DefaultWebSocketExchange logging_util.py:183      binance's websocket is not handling orders
+2025-09-20 08:47:03 DEBUG  WebSocket - DefaultWebSocketExchange logging_util.py:183      binance's websocket is not handling create_order
+2025-09-20 08:47:03 DEBUG  WebSocket - DefaultWebSocketExchange logging_util.py:183      binance's websocket is not handling cancel_order
+2025-09-20 08:47:03 DEBUG  WebSocket - DefaultWebSocketExchange logging_util.py:183      binance's websocket is not handling ledger
+2025-09-20 08:47:03 INFO   WebSocket - binance  logging_util.py:192      Creating unauthenticated binance SPOT exchange with ccxt in version 4.4.85
+2025-09-20 08:47:04 INFO   ExchangeManager      logging_util.py:192      DefaultWebSocketExchange connecting to Binance
+2025-09-20 08:47:04 DEBUG  ExchangeManager      logging_util.py:183      binance OHLCV channel is updated by websocket feed
+2025-09-20 08:47:04 DEBUG  ExchangeManager      logging_util.py:183      binance OrderBook channel is updated by OrderBookUpdater
+2025-09-20 08:47:04 DEBUG  OrderBookUpdater[binance] logging_util.py:183      Pausing...
+2025-09-20 08:47:04 INFO   WebSocket - binance  logging_util.py:192      Loading binance websocket exchange markets
+2025-09-20 08:47:05 DEBUG  ExchangeManager      logging_util.py:183      binance RecentTrade channel is updated by websocket feed
+2025-09-20 08:47:05 DEBUG  ExchangeManager      logging_util.py:183      binance Ticker channel is updated by websocket feed
+2025-09-20 08:47:05 DEBUG  ExchangeManager      logging_util.py:183      binance Ticker channel is updated by TickerUpdater
+2025-09-20 08:47:05 DEBUG  TickerUpdater[binance] logging_util.py:183      Pausing...
+2025-09-20 08:47:05 DEBUG  ExchangeManager      logging_util.py:183      binance Kline channel is updated by websocket feed
+2025-09-20 08:47:05 DEBUG  ExchangeManager      logging_util.py:183      binance MarkPrice channel is updated by MarkPriceUpdater
+2025-09-20 08:47:05 DEBUG  MarkPriceUpdater[binance] logging_util.py:183      Pausing...
+2025-09-20 08:47:05 DEBUG  ExchangeManager      logging_util.py:183      binance Funding channel is updated by FundingUpdater
+2025-09-20 08:47:05 DEBUG  FundingUpdater[binance] logging_util.py:183      Pausing...
+2025-09-20 08:47:05 DEBUG  ExchangeManager      logging_util.py:183      binance Orders channel is updated by OrdersUpdaterSimulator
+2025-09-20 08:47:05 DEBUG  OrdersUpdaterSimulator[binance] logging_util.py:183      Pausing...
+2025-09-20 08:47:05 DEBUG  ExchangeManager      logging_util.py:183      binance BalanceProfitability channel is updated by BalanceProfitabilityUpdater
+2025-09-20 08:47:05 DEBUG  BalanceProfitabilityUpdater logging_util.py:183      Pausing...
+2025-09-20 08:47:05 DEBUG  ExchangeManager      logging_util.py:183      binance Positions channel is updated by PositionsUpdaterSimulator
+2025-09-20 08:47:05 DEBUG  PositionsUpdaterSimulator[binance] logging_util.py:183      Pausing...
+2025-09-20 08:47:05 DEBUG  TradesChannel[binance] logging_util.py:183      Consumer started for symbol *: ExchangeChannelConsumer with callback: wrapper
+2025-09-20 08:47:05 DEBUG  OrdersChannel[binance] logging_util.py:183      Consumer started for symbol *: ExchangeChannelConsumer with callback: _live_callback
+2025-09-20 08:47:05 DEBUG  OrdersUpdaterSimulator[binance] logging_util.py:183      Resuming...
+2025-09-20 08:47:05 DEBUG  SpotPortfolio[binance] logging_util.py:183      Portfolio updated | Current Portfolio : {'BTC': {'available': 0.001, 'total': 0.001}, 'USDC': {'available': 1000.0, 'total': 1000.0}}
+2025-09-20 08:47:05 DEBUG  EventTreeNode        logging_util.py:183      Event triggered for binance|balance
+2025-09-20 08:47:05 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance. Untriggered children: ['profitability', 'orders', 'trades', 'candles', 'price']
+2025-09-20 08:47:05 DEBUG  PortfolioManager     logging_util.py:183      Current Portfolio : {'BTC': SpotAsset: BTC | Available: 0.001 | Total: 0.001, 'USDC': SpotAsset: USDC | Available: 1000.0 | Total: 1000.0}
+2025-09-20 08:47:05 DEBUG  TradesManager        logging_util.py:183      Loading 0 binance historical trades ...
+2025-09-20 08:47:05 DEBUG  EventTreeNode        logging_util.py:183      Event triggered for binance|trades|BTC/USDC
+2025-09-20 08:47:05 DEBUG  EventTreeNode        logging_util.py:183      Event triggered for binance|trades
+2025-09-20 08:47:05 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance. Untriggered children: ['profitability', 'orders', 'candles', 'price']
+2025-09-20 08:47:05 DEBUG  TraderSimulator[binance] logging_util.py:183      Enabled on binance
+2025-09-20 08:47:05 DEBUG  DocumentDatabase with adaptor: TinyDBAdaptor [user\data\live\live_1\run_data.json] logging_util.py:183      flushing database
+2025-09-20 08:47:05 DEBUG  MarketMakingTradingMode logging_util.py:183      Using config: {'asks_count': 3, 'bids_count': 3, 'max_spread': 5, 'min_spread': 2, 'reference_exchange': 'local', 'required_strategies': []}
+2025-09-20 08:47:05 DEBUG  MarketMakingTradingModeProducer logging_util.py:183      Loaded healthy config for BTC/USDC
+2025-09-20 08:47:05 DEBUG  MarketMakingTradingModeProducer logging_util.py:183      Pausing...
+2025-09-20 08:47:05 DEBUG  ModeChannel[binance] logging_util.py:183      Consumer started for : [trading_mode_name=MarketMakingTradingMode, state=*, cryptocurrency=*, symbol=BTC/USDC, time_frame=*]
+2025-09-20 08:47:05 DEBUG  OrdersChannel[binance] logging_util.py:183      Consumer started for symbol BTC/USDC: ExchangeChannelConsumer with callback: _order_notification_callback
+2025-09-20 08:47:05 DEBUG  TradingModeFactory[binance] logging_util.py:183      MarketMakingTradingMode started for [cryptocurrency=*, symbol=BTC/USDC, time_frame=*]
+2025-09-20 08:47:05 DEBUG  OrderBookUpdater[binance] logging_util.py:183      Pausing...
+2025-09-20 08:47:05 DEBUG  TickerUpdater[binance] logging_util.py:183      Pausing...
+2025-09-20 08:47:05 DEBUG  MarkPriceUpdater[binance] logging_util.py:183      Pausing...
+2025-09-20 08:47:05 DEBUG  FundingUpdater[binance] logging_util.py:183      Ignoring updater start as funding can be found in different sources
+2025-09-20 08:47:05 DEBUG  RecentTradeChannel[binance] logging_util.py:183      Consumer started for symbol *: ExchangeChannelConsumer with callback: ignore_recent_trades_update
+2025-09-20 08:47:05 DEBUG  EventTreeNode        logging_util.py:183      Event triggered for binance|orders|BTC/USDC
+2025-09-20 08:47:05 DEBUG  EventTreeNode        logging_util.py:183      Event triggered for binance|orders
+2025-09-20 08:47:05 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance. Untriggered children: ['profitability', 'candles', 'price']
+2025-09-20 08:47:05 DEBUG  BalanceChannel[binance] logging_util.py:183      Consumer started for symbol *: ExchangeChannelConsumer with callback: handle_balance_update
+2025-09-20 08:47:05 DEBUG  MarkPriceChannel[binance] logging_util.py:183      Consumer started for symbol *: ExchangeChannelConsumer with callback: handle_mark_price_update
+2025-09-20 08:47:05 DEBUG  MarkPriceUpdater[binance] logging_util.py:183      Resuming...
+2025-09-20 08:47:05 DEBUG  MatrixChannel        logging_util.py:183      Consumer started for : [matrix_id=2e30ddfc-d956-4260-8e58-84cec366fb8d, cryptocurrency=*, symbol=BTC/USDC, time_frame=*, evaluator_name=*, exchange_name=binance, evaluator_type=STRATEGIES]
+2025-09-20 08:47:05 DEBUG  MarketMakingTradingModeProducer logging_util.py:183      Trading mode [binance] start complete. 1/2: Now waiting for orders (for ['BTC/USDC']) full initialisation.
+2025-09-20 08:47:05 DEBUG  ExchangeProducer     logging_util.py:183      Exchange(s) created
+2025-09-20 08:47:05 DEBUG  OHLCVChannel[binance] logging_util.py:183      Consumer started for symbol *: ExchangeChannelConsumer with callback: ohlcv_callback
+2025-09-20 08:47:05 DEBUG  BalanceChannel[binance] logging_util.py:183      Consumer started for symbol *: ExchangeChannelConsumer with callback: balance_callback
+2025-09-20 08:47:05 DEBUG  TradesChannel[binance] logging_util.py:183      Consumer started for symbol *: ExchangeChannelConsumer with callback: trades_callback
+2025-09-20 08:47:05 DEBUG  LiquidationsChannel[binance] logging_util.py:183      Consumer started for symbol *: ExchangeChannelConsumer with callback: liquidations_callback
+2025-09-20 08:47:05 DEBUG  PositionsChannel[binance] logging_util.py:183      Consumer started for symbol *: ExchangeChannelConsumer with callback: positions_callback
+2025-09-20 08:47:05 DEBUG  PositionsUpdaterSimulator[binance] logging_util.py:183      Resuming...
+2025-09-20 08:47:05 DEBUG  OrdersChannel[binance] logging_util.py:183      Consumer started for symbol *: ExchangeChannelConsumer with callback: orders_callback
+2025-09-20 08:47:05 DEBUG  OctoBot Channel      logging_util.py:183      OCTOBOT_CHANNEL : SUBJECT = notification || ACTION = exchange || DATA = {'exchange_id': '717a4fdc-b038-4ea3-af0b-3334c85b756b'} 
+2025-09-20 08:47:05 DEBUG  RecentTradeChannel[binance] logging_util.py:183      Consumer started for symbol *: ExchangeChannelConsumer with callback: handle_recent_trades_update
+2025-09-20 08:47:05 DEBUG  TickerChannel[binance] logging_util.py:183      Consumer started for symbol *: ExchangeChannelConsumer with callback: handle_ticker_update
+2025-09-20 08:47:05 DEBUG  TickerUpdater[binance] logging_util.py:183      Resuming...
+2025-09-20 08:47:05 INFO   EvaluatorsFactory    logging_util.py:192      No evaluator to create for binance: no activated evaluator strategy.
+2025-09-20 08:47:05 DEBUG  TradesChannel[binance] logging_util.py:183      Consumer started for symbol *: ExchangeChannelConsumer with callback: _web_trades_callback
+2025-09-20 08:47:05 DEBUG  OrdersChannel[binance] logging_util.py:183      Consumer started for symbol *: ExchangeChannelConsumer with callback: _web_orders_callback
+2025-09-20 08:47:05 DEBUG  OHLCVChannel[binance] logging_util.py:183      Consumer started for symbol *: ExchangeChannelConsumer with callback: _web_ohlcv_empty_callback
+2025-09-20 08:47:05 DEBUG  OrdersChannel[binance] logging_util.py:183      Consumer started for symbol *: ExchangeChannelConsumer with callback: _order_notification_callback
+2025-09-20 08:47:05 DEBUG  TickerUpdater[binance] logging_util.py:183      Ticker update loop disabled: update is managed by websocket. Updater remains available for forced updates.
+2025-09-20 08:47:05 DEBUG  OctoBot Channel      logging_util.py:183      OCTOBOT_CHANNEL : SUBJECT = notification || ACTION = evaluator || DATA = {'matrix_id': '2e30ddfc-d956-4260-8e58-84cec366fb8d'} 
+2025-09-20 08:47:05 DEBUG  MarketMakingTradingModeProducer logging_util.py:183      Trading mode [binance] start complete. 2/2: Now waiting for ['balance'] full initialisation.
+2025-09-20 08:47:05 DEBUG  MarketMakingTradingModeProducer logging_util.py:183      Trading mode requirements init complete: orders initialisation completed.
+2025-09-20 08:47:05 DEBUG  MarketMakingTradingModeProducer logging_util.py:183      Ready to trade on binance, symbol: BTC/USDC
+2025-09-20 08:47:05 DEBUG  MarketMakingTradingModeProducer logging_util.py:183      Initializing orders creation
+2025-09-20 08:47:05 DEBUG  PricesManager[binance] logging_util.py:183      Asking for binance BTC/USDC mark price update
+2025-09-20 08:47:05 DEBUG  TickerUpdater[binance] logging_util.py:183      Triggered ticker update for BTC/USDC
+2025-09-20 08:47:05 DEBUG  DocumentDatabase with adaptor: TinyDBAdaptor [user\data\live\live_1\run_data.json] logging_util.py:183      flushing database
+2025-09-20 08:47:05 DEBUG  Automation           logging_util.py:183      No automation to start
+2025-09-20 08:47:05 INFO   GoogleServiceFeed    logging_util.py:192      Initializing feed reception ...
+2025-09-20 08:47:05 INFO   GoogleServiceFeed    logging_util.py:192      Nothing to monitor, feed is closing.
+2025-09-20 08:47:06 INFO   ServiceFactory       logging_util.py:192      RedditService can't be initialized: Invalid configuration, visit https://www.octobot.cloud/en/guides/octobot-interfaces/reddit for more details.
+2025-09-20 08:47:06 DEBUG  RedditServiceFeed    logging_util.py:183      Impossible to start RedditServiceFeed: required service RedditService is not available (Invalid configuration, visit https://www.octobot.cloud/en/guides/octobot-interfaces/reddit for more details.).
+2025-09-20 08:47:06 DEBUG  OctoBotChannelServiceConsumer logging_util.py:183      Impossible to start RedditServiceFeed: missing service(s) configuration.
+2025-09-20 08:47:06 INFO   ServiceFactory       logging_util.py:192      TelegramApiService can't be initialized: Invalid configuration, visit https://www.octobot.cloud/en/guides/octobot-interfaces/telegram/telegram-api for more details.
+2025-09-20 08:47:06 DEBUG  TelegramApiServiceFeed logging_util.py:183      Impossible to start TelegramApiServiceFeed: required service TelegramApiService is not available (Invalid configuration, visit https://www.octobot.cloud/en/guides/octobot-interfaces/telegram/telegram-api for more details.).
+2025-09-20 08:47:06 DEBUG  OctoBotChannelServiceConsumer logging_util.py:183      Impossible to start TelegramApiServiceFeed: missing service(s) configuration.
+2025-09-20 08:47:06 INFO   ServiceFactory       logging_util.py:192      TelegramService can't be initialized: Invalid configuration, visit https://www.octobot.cloud/en/guides/octobot-interfaces/telegram for more details.
+2025-09-20 08:47:06 DEBUG  TelegramServiceFeed  logging_util.py:183      Impossible to start TelegramServiceFeed: required service TelegramService is not available (Invalid configuration, visit https://www.octobot.cloud/en/guides/octobot-interfaces/telegram for more details.).
+2025-09-20 08:47:06 DEBUG  OctoBotChannelServiceConsumer logging_util.py:183      Impossible to start TelegramServiceFeed: missing service(s) configuration.
+2025-09-20 08:47:06 INFO   ServiceFactory       logging_util.py:192      WebHookService can't be initialized: Invalid configuration, visit https://www.octobot.cloud/en/guides/octobot-interfaces/tradingview/using-a-webhook for more details.
+2025-09-20 08:47:06 DEBUG  TradingViewServiceFeed logging_util.py:183      Impossible to start TradingViewServiceFeed: required service WebHookService is not available (Invalid configuration, visit https://www.octobot.cloud/en/guides/octobot-interfaces/tradingview/using-a-webhook for more details.).
+2025-09-20 08:47:06 DEBUG  OctoBotChannelServiceConsumer logging_util.py:183      Impossible to start TradingViewServiceFeed: missing service(s) configuration.
+2025-09-20 08:47:06 DEBUG  OctoBot Channel      logging_util.py:183      OCTOBOT_CHANNEL : SUBJECT = notification || ACTION = start_service_feed || DATA = {'successful_operation': True} 
+2025-09-20 08:47:06 DEBUG  OctoBot Channel      logging_util.py:183      OCTOBOT_CHANNEL : SUBJECT = notification || ACTION = start_service_feed || DATA = {'successful_operation': False} 
+2025-09-20 08:47:06 DEBUG  OctoBot Channel      logging_util.py:183      OCTOBOT_CHANNEL : SUBJECT = notification || ACTION = start_service_feed || DATA = {'successful_operation': False} 
+2025-09-20 08:47:06 DEBUG  OctoBot Channel      logging_util.py:183      OCTOBOT_CHANNEL : SUBJECT = notification || ACTION = start_service_feed || DATA = {'successful_operation': False} 
+2025-09-20 08:47:06 DEBUG  OctoBot Channel      logging_util.py:183      OCTOBOT_CHANNEL : SUBJECT = notification || ACTION = start_service_feed || DATA = {'successful_operation': False} 
+2025-09-20 08:47:06 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance|candles|BTC/USDC. Untriggered children: ['1m']
+2025-09-20 08:47:06 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance|candles|BTC/USDC. Untriggered children: ['1m']
+2025-09-20 08:47:06 DEBUG  OHLCVUpdater[binance] logging_util.py:183      Candle history loaded for BTC/USDC on TimeFrames.ONE_HOUR
+2025-09-20 08:47:06 DEBUG  EventTreeNode        logging_util.py:183      Event triggered for binance|price|BTC/USDC
+2025-09-20 08:47:06 DEBUG  EventTreeNode        logging_util.py:183      Event triggered for binance|price
+2025-09-20 08:47:06 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance. Untriggered children: ['profitability', 'candles']
+2025-09-20 08:47:06 DEBUG  ValueConverter[binance] logging_util.py:183      Initialized last price for BTC/USDC
+2025-09-20 08:47:06 DEBUG  EventTreeNode        logging_util.py:183      Event triggered for binance|profitability
+2025-09-20 08:47:06 DEBUG  EventTreeNode        logging_util.py:183      Waiting children trigger for binance. Untriggered children: ['candles']
+2025-09-20 08:47:06 DEBUG  PricesManager[binance] logging_util.py:183      binance BTC/USDC mark price update received: 115927.22
+2025-09-20 08:47:06 DEBUG  MarkPriceChannel[binance] logging_util.py:183      Consumer started for symbol BTC/USDC: ExchangeChannelConsumer with callback: _mark_price_callback
+2025-09-20 08:47:06 INFO   MarketMakingTradingModeProducer logging_util.py:192      MarketMakingTradingMode for BTC/USDC on binance:  binance price data feed.
+2025-09-20 08:47:06 INFO   MarketMakingTradingModeProducer logging_util.py:192      Trigger for BTC/USDC on binance. Ref price: 115927.22 daily BTC vol: 2013.08 daily USDC vol: 233063217 [trigger source: initial trigger]
+2025-09-20 08:47:06 DEBUG  MarketMakingTradingModeProducer logging_util.py:183      MM available BTC/USDC funds: BTC: 0.001 USDC: 1000.0
+2025-09-20 08:47:06 INFO   MarketMakingTradingModeProducer logging_util.py:192      Missing orders on 2 side: MissingAllOrders
+2025-09-20 08:47:06 INFO   MarketMakingTradingModeProducer logging_util.py:192      Re-creating the whole BTC/USDC binance order book: book is too different from configuration (distance: 1) [trigger source: initial trigger]
+2025-09-20 08:47:06 INFO   MarketMakingTradingModeProducer logging_util.py:192      Scheduling BTC/USDC binance OrdersUpdatePlan of 6 OrderAction [0 CancelOrderAction & 6 CreateOrderAction], cancelled: False cancellable: False [trigger_source: initial trigger] using current price: 115927.22
+2025-09-20 08:47:06 DEBUG  EventTreeNode        logging_util.py:183      Event triggered for binance|candles|BTC/USDC|1m
+2025-09-20 08:47:06 DEBUG  EventTreeNode        logging_util.py:183      Event triggered for binance|candles|BTC/USDC
+2025-09-20 08:47:06 DEBUG  EventTreeNode        logging_util.py:183      Event triggered for binance|candles
+2025-09-20 08:47:06 DEBUG  EventTreeNode        logging_util.py:183      Event triggered for binance
+2025-09-20 08:47:06 DEBUG  OHLCVUpdater[binance] logging_util.py:183      Candle history loaded for BTC/USDC on TimeFrames.ONE_MINUTE
+2025-09-20 08:47:06 DEBUG  MarketMakingTradingModeConsumer logging_util.py:183      Entering create_order_if_possible for BTC/USDC on binance
+2025-09-20 08:47:06 INFO   MarketMakingTradingModeConsumer logging_util.py:192      Starting OrdersUpdatePlan of 6 OrderAction [0 CancelOrderAction & 6 CreateOrderAction], cancelled: False cancellable: False [trigger_source: initial trigger] action plan processing
+2025-09-20 08:47:06 INFO   TraderSimulator[binance] logging_util.py:192      Creating order: BTC/USDC | BUY_LIMIT | Price : 114767.94 | Quantity : 0.00290 | State : Unknown | id : db6eb653-d630-46d8-b3be-713532daae72 exchange id: a94c014d-09af-4b44-b804-ac2b7b13ab7b
+2025-09-20 08:47:06 DEBUG  BuyLimitOrder | db6eb653-d630-46d8-b3be-713532daae72 [exchange id: a94c014d-09af-4b44-b804-ac2b7b13ab7b] logging_util.py:183      Updated portfolio available after new open order. Before order: {'BTC': {'available': 0.001, 'total': 0.001}, 'USDC': {'available': 1000.0, 'total': 1000.0}}. After order: {'BTC': {'available': 0.001, 'total': 0.001}, 'USDC': {'available': 667.172974, 'total': 1000.0}}
+2025-09-20 08:47:06 INFO   BuyLimitOrder | db6eb653-d630-46d8-b3be-713532daae72 [exchange id: a94c014d-09af-4b44-b804-ac2b7b13ab7b] logging_util.py:192      BTC/USDC | BUY_LIMIT | Price : 114767.94 | Quantity : 0.00290 | State : open | id : db6eb653-d630-46d8-b3be-713532daae72 exchange id: a94c014d-09af-4b44-b804-ac2b7b13ab7b open on binance
+2025-09-20 08:47:06 DEBUG  BuyLimitOrder | db6eb653-d630-46d8-b3be-713532daae72 [exchange id: a94c014d-09af-4b44-b804-ac2b7b13ab7b] logging_util.py:183      OpenOrderState terminated
+2025-09-20 08:47:06 INFO   TraderSimulator[binance] logging_util.py:192      Creating order: BTC/USDC | SELL_LIMIT | Price : 117086.49 | Quantity : 0.00033 | State : Unknown | id : 0407f1e5-0108-475f-b7a8-715e20dff6db exchange id: 4e8e59ee-096f-4f62-a38e-0ec5718cdbb1
+2025-09-20 08:47:06 DEBUG  SellLimitOrder | 0407f1e5-0108-475f-b7a8-715e20dff6db [exchange id: 4e8e59ee-096f-4f62-a38e-0ec5718cdbb1] logging_util.py:183      Updated portfolio available after new open order. Before order: {'BTC': {'available': 0.001, 'total': 0.001}, 'USDC': {'available': 667.172974, 'total': 1000.0}}. After order: {'BTC': {'available': 0.00067, 'total': 0.001}, 'USDC': {'available': 667.172974, 'total': 1000.0}}
+2025-09-20 08:47:06 INFO   SellLimitOrder | 0407f1e5-0108-475f-b7a8-715e20dff6db [exchange id: 4e8e59ee-096f-4f62-a38e-0ec5718cdbb1] logging_util.py:192      BTC/USDC | SELL_LIMIT | Price : 117086.49 | Quantity : 0.00033 | State : open | id : 0407f1e5-0108-475f-b7a8-715e20dff6db exchange id: 4e8e59ee-096f-4f62-a38e-0ec5718cdbb1 open on binance
+2025-09-20 08:47:06 DEBUG  SellLimitOrder | 0407f1e5-0108-475f-b7a8-715e20dff6db [exchange id: 4e8e59ee-096f-4f62-a38e-0ec5718cdbb1] logging_util.py:183      OpenOrderState terminated
+2025-09-20 08:47:06 INFO   TraderSimulator[binance] logging_util.py:192      Creating order: BTC/USDC | BUY_LIMIT | Price : 113898.49 | Quantity : 0.00292 | State : Unknown | id : 63528cb5-57de-45d9-8c8c-38433449bd97 exchange id: dc1427ef-09a1-4f58-b7e1-8ff0abbde393
+2025-09-20 08:47:06 DEBUG  BuyLimitOrder | 63528cb5-57de-45d9-8c8c-38433449bd97 [exchange id: dc1427ef-09a1-4f58-b7e1-8ff0abbde393] logging_util.py:183      Updated portfolio available after new open order. Before order: {'BTC': {'available': 0.00067, 'total': 0.001}, 'USDC': {'available': 667.172974, 'total': 1000.0}}. After order: {'BTC': {'available': 0.00067, 'total': 0.001}, 'USDC': {'available': 334.5893832, 'total': 1000.0}}
+2025-09-20 08:47:06 INFO   BuyLimitOrder | 63528cb5-57de-45d9-8c8c-38433449bd97 [exchange id: dc1427ef-09a1-4f58-b7e1-8ff0abbde393] logging_util.py:192      BTC/USDC | BUY_LIMIT | Price : 113898.49 | Quantity : 0.00292 | State : open | id : 63528cb5-57de-45d9-8c8c-38433449bd97 exchange id: dc1427ef-09a1-4f58-b7e1-8ff0abbde393 open on binance
+2025-09-20 08:47:06 DEBUG  BuyLimitOrder | 63528cb5-57de-45d9-8c8c-38433449bd97 [exchange id: dc1427ef-09a1-4f58-b7e1-8ff0abbde393] logging_util.py:183      OpenOrderState terminated
+2025-09-20 08:47:06 INFO   TraderSimulator[binance] logging_util.py:192      Creating order: BTC/USDC | SELL_LIMIT | Price : 117955.94 | Quantity : 0.00033 | State : Unknown | id : 3ad08f8b-446e-4415-b08a-c533d2ddc77b exchange id: c0e68e40-d03d-44cf-afe5-fe6ad5c40bdc
+2025-09-20 08:47:06 DEBUG  SellLimitOrder | 3ad08f8b-446e-4415-b08a-c533d2ddc77b [exchange id: c0e68e40-d03d-44cf-afe5-fe6ad5c40bdc] logging_util.py:183      Updated portfolio available after new open order. Before order: {'BTC': {'available': 0.00067, 'total': 0.001}, 'USDC': {'available': 334.5893832, 'total': 1000.0}}. After order: {'BTC': {'available': 0.00034, 'total': 0.001}, 'USDC': {'available': 334.5893832, 'total': 1000.0}}
+2025-09-20 08:47:06 INFO   SellLimitOrder | 3ad08f8b-446e-4415-b08a-c533d2ddc77b [exchange id: c0e68e40-d03d-44cf-afe5-fe6ad5c40bdc] logging_util.py:192      BTC/USDC | SELL_LIMIT | Price : 117955.94 | Quantity : 0.00033 | State : open | id : 3ad08f8b-446e-4415-b08a-c533d2ddc77b exchange id: c0e68e40-d03d-44cf-afe5-fe6ad5c40bdc open on binance
+2025-09-20 08:47:06 DEBUG  SellLimitOrder | 3ad08f8b-446e-4415-b08a-c533d2ddc77b [exchange id: c0e68e40-d03d-44cf-afe5-fe6ad5c40bdc] logging_util.py:183      OpenOrderState terminated
+2025-09-20 08:47:06 INFO   TraderSimulator[binance] logging_util.py:192      Creating order: BTC/USDC | BUY_LIMIT | Price : 113029.03 | Quantity : 0.00294 | State : Unknown | id : 2e2f45c3-1292-4d07-ad53-1e12b54f2973 exchange id: c0fd180a-40b9-478e-adc0-3eee219db05d
+2025-09-20 08:47:06 DEBUG  BuyLimitOrder | 2e2f45c3-1292-4d07-ad53-1e12b54f2973 [exchange id: c0fd180a-40b9-478e-adc0-3eee219db05d] logging_util.py:183      Updated portfolio available after new open order. Before order: {'BTC': {'available': 0.00034, 'total': 0.001}, 'USDC': {'available': 334.5893832, 'total': 1000.0}}. After order: {'BTC': {'available': 0.00034, 'total': 0.001}, 'USDC': {'available': 2.284035, 'total': 1000.0}}
+2025-09-20 08:47:06 INFO   BuyLimitOrder | 2e2f45c3-1292-4d07-ad53-1e12b54f2973 [exchange id: c0fd180a-40b9-478e-adc0-3eee219db05d] logging_util.py:192      BTC/USDC | BUY_LIMIT | Price : 113029.03 | Quantity : 0.00294 | State : open | id : 2e2f45c3-1292-4d07-ad53-1e12b54f2973 exchange id: c0fd180a-40b9-478e-adc0-3eee219db05d open on binance
+2025-09-20 08:47:06 DEBUG  BuyLimitOrder | 2e2f45c3-1292-4d07-ad53-1e12b54f2973 [exchange id: c0fd180a-40b9-478e-adc0-3eee219db05d] logging_util.py:183      OpenOrderState terminated
+2025-09-20 08:47:06 INFO   TraderSimulator[binance] logging_util.py:192      Creating order: BTC/USDC | SELL_LIMIT | Price : 118825.40 | Quantity : 0.00033 | State : Unknown | id : 751a8c4e-e538-492d-bca1-02f8689b7c41 exchange id: cbabf7b9-4dc3-43f5-a676-3f94b5b48790
+2025-09-20 08:47:06 DEBUG  SellLimitOrder | 751a8c4e-e538-492d-bca1-02f8689b7c41 [exchange id: cbabf7b9-4dc3-43f5-a676-3f94b5b48790] logging_util.py:183      Updated portfolio available after new open order. Before order: {'BTC': {'available': 0.00034, 'total': 0.001}, 'USDC': {'available': 2.284035, 'total': 1000.0}}. After order: {'BTC': {'available': 1e-05, 'total': 0.001}, 'USDC': {'available': 2.284035, 'total': 1000.0}}
+2025-09-20 08:47:06 INFO   SellLimitOrder | 751a8c4e-e538-492d-bca1-02f8689b7c41 [exchange id: cbabf7b9-4dc3-43f5-a676-3f94b5b48790] logging_util.py:192      BTC/USDC | SELL_LIMIT | Price : 118825.40 | Quantity : 0.00033 | State : open | id : 751a8c4e-e538-492d-bca1-02f8689b7c41 exchange id: cbabf7b9-4dc3-43f5-a676-3f94b5b48790 open on binance
+2025-09-20 08:47:07 DEBUG  SellLimitOrder | 751a8c4e-e538-492d-bca1-02f8689b7c41 [exchange id: cbabf7b9-4dc3-43f5-a676-3f94b5b48790] logging_util.py:183      OpenOrderState terminated
+2025-09-20 08:47:07 INFO   MarketMakingTradingModeConsumer logging_util.py:192      Completed BTC/USDC [binance] 6/6 order actions: 6/6 created orders, 0/0 cancelled orders.
+2025-09-20 08:47:07 DEBUG  MarketMakingTradingModeConsumer logging_util.py:183      Exiting create_order_if_possible for BTC/USDC
+2025-09-20 08:47:07 DEBUG  BuyLimitOrder | db6eb653-d630-46d8-b3be-713532daae72 [exchange id: a94c014d-09af-4b44-b804-ac2b7b13ab7b] logging_util.py:183      OpenOrderState terminated
+2025-09-20 08:47:07 DEBUG  OctoBot Channel      logging_util.py:183      ORDERS : EXCHANGE = binance || SYMBOL = BTC/USDC || BUY LIMIT: 0.0029 BTC at 114768 USDC on Binance || status = open || UPDATE_TYPE = state_transition || FROM_BOT = True
+2025-09-20 08:47:07 DEBUG  OctoBot Channel      logging_util.py:183      ORDERS : EXCHANGE = binance || SYMBOL = BTC/USDC || SELL LIMIT: 0.00033 BTC at 117086 USDC on Binance || status = open || UPDATE_TYPE = state_transition || FROM_BOT = True
+2025-09-20 08:47:07 DEBUG  OctoBot Channel      logging_util.py:183      ORDERS : EXCHANGE = binance || SYMBOL = BTC/USDC || BUY LIMIT: 0.00292 BTC at 113898 USDC on Binance || status = open || UPDATE_TYPE = state_transition || FROM_BOT = True
+2025-09-20 08:47:07 DEBUG  OctoBot Channel      logging_util.py:183      ORDERS : EXCHANGE = binance || SYMBOL = BTC/USDC || SELL LIMIT: 0.00033 BTC at 117956 USDC on Binance || status = open || UPDATE_TYPE = state_transition || FROM_BOT = True
+2025-09-20 08:47:07 DEBUG  OctoBot Channel      logging_util.py:183      ORDERS : EXCHANGE = binance || SYMBOL = BTC/USDC || BUY LIMIT: 0.00294 BTC at 113029 USDC on Binance || status = open || UPDATE_TYPE = state_transition || FROM_BOT = True
+2025-09-20 08:47:07 DEBUG  OctoBot Channel      logging_util.py:183      ORDERS : EXCHANGE = binance || SYMBOL = BTC/USDC || SELL LIMIT: 0.00033 BTC at 118825 USDC on Binance || status = open || UPDATE_TYPE = state_transition || FROM_BOT = True
+2025-09-20 08:47:07 DEBUG  SellLimitOrder | 0407f1e5-0108-475f-b7a8-715e20dff6db [exchange id: 4e8e59ee-096f-4f62-a38e-0ec5718cdbb1] logging_util.py:183      OpenOrderState terminated
+2025-09-20 08:47:07 DEBUG  BuyLimitOrder | 63528cb5-57de-45d9-8c8c-38433449bd97 [exchange id: dc1427ef-09a1-4f58-b7e1-8ff0abbde393] logging_util.py:183      OpenOrderState terminated
+2025-09-20 08:47:07 DEBUG  WebNotifier          logging_util.py:183      Publishing notification: [Notification] title: Order created, text: - BUY LIMIT: 0.0029 BTC at 114768 USDC on Binance, level: NotificationLevel.INFO, markdown_format: IGNORE, category: trades, linked_notification: None
+2025-09-20 08:47:07 DEBUG  SellLimitOrder | 3ad08f8b-446e-4415-b08a-c533d2ddc77b [exchange id: c0e68e40-d03d-44cf-afe5-fe6ad5c40bdc] logging_util.py:183      OpenOrderState terminated
+2025-09-20 08:47:07 DEBUG  BuyLimitOrder | 2e2f45c3-1292-4d07-ad53-1e12b54f2973 [exchange id: c0fd180a-40b9-478e-adc0-3eee219db05d] logging_util.py:183      OpenOrderState terminated
+2025-09-20 08:47:07 DEBUG  SellLimitOrder | 751a8c4e-e538-492d-bca1-02f8689b7c41 [exchange id: cbabf7b9-4dc3-43f5-a676-3f94b5b48790] logging_util.py:183      OpenOrderState terminated
+2025-09-20 08:47:07 DEBUG  OHLCVUpdater[binance] logging_util.py:183      Pushing completed initialization candles
+2025-09-20 08:47:07 DEBUG  OHLCVUpdater[binance] logging_util.py:183      Candle history initial fetch completed
+2025-09-20 08:47:07 DEBUG  DocumentDatabase with adaptor: TinyDBAdaptor [user\data\live\live_1\run_data.json] logging_util.py:183      flushing database
+2025-09-20 08:47:07 DEBUG  OctoBot Channel      logging_util.py:183      OHLCV : EXCHANGE = binance || CRYPTOCURRENCY = BTC || SYMBOL = BTC/USDC || TIME FRAME = 1h || CANDLE = [1758366000, 115821.01, 115976.06, 115821.0, 115946.65, 103.53136]
+2025-09-20 08:47:07 DEBUG  OctoBot Channel      logging_util.py:183      OHLCV : EXCHANGE = binance || CRYPTOCURRENCY = BTC || SYMBOL = BTC/USDC || TIME FRAME = 1m || CANDLE = [1758372360, 115933.58, 115933.59, 115927.21, 115927.21, 1.49438]
+2025-09-20 08:47:07 DEBUG  WebNotifier          logging_util.py:183      Publishing notification: [Notification] title: Order created, text: - SELL LIMIT: 0.00033 BTC at 117086 USDC on Binance, level: NotificationLevel.INFO, markdown_format: IGNORE, category: trades, linked_notification: None
+2025-09-20 08:47:07 DEBUG  WebNotifier          logging_util.py:183      Publishing notification: [Notification] title: Order created, text: - BUY LIMIT: 0.00292 BTC at 113898 USDC on Binance, level: NotificationLevel.INFO, markdown_format: IGNORE, category: trades, linked_notification: None
+2025-09-20 08:47:07 DEBUG  WebNotifier          logging_util.py:183      Publishing notification: [Notification] title: Order created, text: - SELL LIMIT: 0.00033 BTC at 117956 USDC on Binance, level: NotificationLevel.INFO, markdown_format: IGNORE, category: trades, linked_notification: None
+2025-09-20 08:47:07 DEBUG  WebNotifier          logging_util.py:183      Publishing notification: [Notification] title: Order created, text: - BUY LIMIT: 0.00294 BTC at 113029 USDC on Binance, level: NotificationLevel.INFO, markdown_format: IGNORE, category: trades, linked_notification: None
+2025-09-20 08:47:07 DEBUG  WebNotifier          logging_util.py:183      Publishing notification: [Notification] title: Order created, text: - SELL LIMIT: 0.00033 BTC at 118825 USDC on Binance, level: NotificationLevel.INFO, markdown_format: IGNORE, category: trades, linked_notification: None
+2025-09-20 08:47:08 DEBUG  NotificationsNamespace logging_util.py:183      Client disconnected (transport close). -1 remaining clients.
+2025-09-20 08:47:09 DEBUG  WebSocket - binance  logging_util.py:183      Subscribing to candle with {'timeframe': '1h', 'since': 1758369600000, 'symbol': 'BTC/USDC'} (0 total feeds)
+2025-09-20 08:47:09 DEBUG  WebSocket - binance  logging_util.py:183      Subscribed to candle for BTC/USDC on 1h
+2025-09-20 08:47:09 DEBUG  WebSocket - binance  logging_util.py:183      Subscribing to candle with {'timeframe': '1m', 'since': 1758372420000, 'symbol': 'BTC/USDC'} (1 total feeds)
+2025-09-20 08:47:09 DEBUG  WebSocket - binance  logging_util.py:183      Subscribed to candle for BTC/USDC on 1m
+2025-09-20 08:47:09 DEBUG  WebSocket - binance  logging_util.py:183      No new feed to subscribe to on candle (inputs: on 1m)
+2025-09-20 08:47:09 DEBUG  WebSocket - binance  logging_util.py:183      No new feed to subscribe to on kline (inputs: on 1m)
+2025-09-20 08:47:10 DEBUG  NotificationsNamespace logging_util.py:183      Client connected. 0 total clients.
+2025-09-20 08:47:10 DEBUG  DashboardNamespace   logging_util.py:183      Client connected. 1 total clients.
+2025-09-20 08:47:17 DEBUG  CommunityAuthentication logging_util.py:183      Skipping update_orders update: no user selected bot.
+2025-09-20 08:47:22 DEBUG  NotificationsNamespace logging_util.py:183      Client disconnected (transport close). -1 remaining clients.
+2025-09-20 08:47:22 DEBUG  DashboardNamespace   logging_util.py:183      Client disconnected (transport close). 0 remaining clients.
+2025-09-20 08:47:24 DEBUG  NotificationsNamespace logging_util.py:183      Client connected. 0 total clients.
+2025-09-20 08:47:24 DEBUG  DashboardNamespace   logging_util.py:183      Client connected. 1 total clients.
+2025-09-20 08:47:26 DEBUG  NotificationsNamespace logging_util.py:183      Client disconnected (transport close). -1 remaining clients.
+2025-09-20 08:47:26 DEBUG  DashboardNamespace   logging_util.py:183      Client disconnected (transport close). 0 remaining clients.
+2025-09-20 08:47:27 DEBUG  NotificationsNamespace logging_util.py:183      Client connected. 0 total clients.
+2025-09-20 08:47:31 DEBUG  NotificationsNamespace logging_util.py:183      Client disconnected (transport close). -1 remaining clients.
+2025-09-20 08:47:32 DEBUG  NotificationsNamespace logging_util.py:183      Client connected. 0 total clients.
+2025-09-20 08:48:00 DEBUG  OctoBot Channel      logging_util.py:183      OHLCV : EXCHANGE = binance || CRYPTOCURRENCY = BTC || SYMBOL = BTC/USDC || TIME FRAME = 1m || CANDLE = [1758372420, 115927.22, 115927.22, 115927.21, 115927.22, 0.10686]
+2025-09-20 08:48:03 DEBUG  NotificationsNamespace logging_util.py:183      Client disconnected (transport close). -1 remaining clients.
+2025-09-20 08:48:04 DEBUG  NotificationsNamespace logging_util.py:183      Client connected. 0 total clients.
+2025-09-20 08:49:00 DEBUG  OctoBot Channel      logging_util.py:183      OHLCV : EXCHANGE = binance || CRYPTOCURRENCY = BTC || SYMBOL = BTC/USDC || TIME FRAME = 1m || CANDLE = [1758372480, 115927.22, 115927.22, 115927.21, 115927.22, 1.12139]
+2025-09-20 08:50:00 DEBUG  OctoBot Channel      logging_util.py:183      OHLCV : EXCHANGE = binance || CRYPTOCURRENCY = BTC || SYMBOL = BTC/USDC || TIME FRAME = 1m || CANDLE = [1758372540, 115927.22, 115927.22, 115927.21, 115927.22, 0.18653]
+2025-09-20 08:50:11 DEBUG  NotificationsNamespace logging_util.py:183      Client disconnected (transport close). -1 remaining clients.
+2025-09-20 08:50:13 DEBUG  NotificationsNamespace logging_util.py:183      Client connected. 0 total clients.
+2025-09-20 08:50:22 DEBUG  NotificationsNamespace logging_util.py:183      Client disconnected (transport close). -1 remaining clients.
+2025-09-20 08:50:23 DEBUG  NotificationsNamespace logging_util.py:183      Client connected. 0 total clients.
+2025-09-20 08:50:25 DEBUG  NotificationsNamespace logging_util.py:183      Client disconnected (transport close). -1 remaining clients.
+2025-09-20 08:50:26 DEBUG  NotificationsNamespace logging_util.py:183      Client connected. 0 total clients.
+2025-09-20 08:50:26 DEBUG  DashboardNamespace   logging_util.py:183      Client connected. 1 total clients.
+2025-09-20 08:50:28 DEBUG  NotificationsNamespace logging_util.py:183      Client disconnected (transport close). -1 remaining clients.
+2025-09-20 08:50:28 DEBUG  DashboardNamespace   logging_util.py:183      Client disconnected (transport close). 0 remaining clients.
+2025-09-20 08:50:29 DEBUG  NotificationsNamespace logging_util.py:183      Client connected. 0 total clients.
+2025-09-20 08:51:00 DEBUG  OctoBot Channel      logging_util.py:183      OHLCV : EXCHANGE = binance || CRYPTOCURRENCY = BTC || SYMBOL = BTC/USDC || TIME FRAME = 1m || CANDLE = [1758372600, 115927.22, 115933.0, 115927.21, 115933.0, 0.84822]
+2025-09-20 08:51:49 DEBUG  NotificationsNamespace logging_util.py:183      Client connected. 1 total clients.
+2025-09-20 08:51:49 DEBUG  DashboardNamespace   logging_util.py:183      Client connected. 1 total clients.
+2025-09-20 08:51:50 DEBUG  NotificationsNamespace logging_util.py:183      Client disconnected (transport close). 0 remaining clients.
+2025-09-20 08:52:00 DEBUG  OctoBot Channel      logging_util.py:183      OHLCV : EXCHANGE = binance || CRYPTOCURRENCY = BTC || SYMBOL = BTC/USDC || TIME FRAME = 1m || CANDLE = [1758372660, 115933.0, 115933.0, 115932.99, 115933.0, 0.23875]

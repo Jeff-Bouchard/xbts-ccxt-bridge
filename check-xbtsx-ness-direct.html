@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>XBTS NESS & NCH Market Checker</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            padding: 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+        h1 { 
+            color: #2c3e50; 
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .market-pair {
+            border: 1px solid #e1e4e8;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: #f8f9fa;
+        }
+        .pair-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        .pair-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .pair-status {
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        .status-active {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .status-inactive {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .market-data {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .data-box {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .data-title {
+            font-size: 0.9em;
+            color: #6c757d;
+            margin-bottom: 8px;
+        }
+        .data-value {
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        .positive {
+            color: #28a745;
+        }
+        .negative {
+            color: #dc3545;
+        }
+        .loading {
+            color: #6c757d;
+            font-style: italic;
+        }
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9em;
+            transition: background-color 0.2s;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+            text-decoration: none;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #007bff;
+            color: #007bff;
+        }
+        .btn-outline:hover {
+            background-color: #f8f9fa;
+        }
+        .market-url {
+            font-size: 0.8em;
+            color: #6c757d;
+            margin-top: 10px;
+            word-break: break-all;
+        }
+        .refresh-btn {
+            margin-top: 10px;
+            background-color: #6c757d;
+        }
+        .refresh-btn:hover {
+            background-color: #5a6268;
+        }
+        .last-updated {
+            font-size: 0.8em;
+            color: #6c757d;
+            text-align: right;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>XBTS NESS & NCH Market Checker</h1>
+    
+    <div id="pairs-container">
+        <!-- Pairs will be loaded here -->
+    </div>
+    
+    <div class="last-updated" id="last-updated">Last updated: -</div>
+    
+    <div style="text-align: center; margin-top: 20px;">
+        <button id="refresh-all" class="btn refresh-btn">🔄 Refresh All</button>
+    </div>
+    
+    <script>
+        const PAIRS = [
+            'NESS_BTS',
+            'NCH_BTS',
+            'NESS_NCH',
+            'NESS_SCH',
+            'NESS_DOGE',
+            'NESS_USDC'
+        ];
+        
+        // Special handling for AmmoB pool
+        const POOL_NAMES = {
+            'NESSNCHLP_BTS': 'AmmoB (NESS/NCH LP)'
+        };
+        
+        const POOL_URLS = {
+            'NESSNCHLP_BTS': 'https://app.xbts.io/#/pool/XBTSX.NESSNCHLP'
+        };
+        
+        // XBTS Public API endpoints
+        const XBTS_API = 'https://cmc.xbts.io/v2';
+        const XBTS_WS = 'wss://public.xbts.io/ws';
+        
+        // Track last update times and data
+        const lastUpdateTimes = {};
+        const lastData = {};
+        let socket = null;
+        
+        // Helper function to fetch market data
+        async function fetchMarketData() {
+            try {
+                const response = await fetch(`${XBTS_API}/summary`);
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                return await response.json();
+            } catch (error) {
+                console.error('Error fetching market data:', error);
+                throw error;
+            }
+        }
+
+        // Normalize a market key by stripping prefixes and unifying format like NESS_BTS
+        function normalizePairKey(key) {
+            if (!key) return '';
+            // Common formats: 'XBTSX.NESS_BTS', 'NESS_XBTSX.BTS', 'XBTSX.NESS_XBTSX.BTS', 'NESS_BTS'
+            // Replace separators to unify, remove XBTSX. prefix on either side
+            let k = String(key).replace(/[\/:\-]/g, '_');
+            // Split on underscore to get base and quote
+            const parts = k.split('_');
+            if (parts.length < 2) return k.replace('XBTSX.', '');
+            const base = parts[0].replace('XBTSX.', '');
+            const quote = parts[1].replace('XBTSX.', '');
+            return `${base}_${quote}`.toUpperCase();
+        }
+
+        // Generate many key variants that might appear in different APIs
+        function generatePairVariants(pair) {
+            const [b, q] = pair.split('_');
+            const base = b.toUpperCase();
+            const quote = q.toUpperCase();
+            const withPrefix = (s) => (s === 'BTS' ? s : `XBTSX.${s}`);
+            const combos = [
+                `${base}_${quote}`,
+                `${quote}_${base}`,
+                `${base}/${quote}`,
+                `${quote}/${base}`,
+                `${withPrefix(base)}_${withPrefix(quote)}`,
+                `${withPrefix(quote)}_${withPrefix(base)}`,
+                `${withPrefix(base)}/${withPrefix(quote)}`,
+                `${withPrefix(quote)}/${withPrefix(base)}`,
+            ];
+            // Include lowercase just in case
+            const lower = combos.map(v => v.toLowerCase());
+            return Array.from(new Set([...combos, ...lower]));
+        }
+
+        // Attempt to extract a ticker by pair from an XBTS summary payload
+        function getTickerFromSummary(summary, targetPair) {
+            if (!summary) return null;
+            const tickers = summary.tickers || summary.data || summary; // be lenient
+            const wanted = normalizePairKey(targetPair);
+            const wantedRev = wanted.includes('_') ? wanted.split('_').reverse().join('_') : wanted;
+            const rawVariants = generatePairVariants(targetPair);
+            const [wantBase, wantQuote] = wanted.split('_');
+
+            // If tickers is an object map
+            if (tickers && typeof tickers === 'object' && !Array.isArray(tickers)) {
+                // Direct match
+                if (tickers[wanted]) return normalizeTickerFields(tickers[wanted], wanted);
+                for (const key of Object.keys(tickers)) {
+                    const norm = normalizePairKey(key).toUpperCase();
+                    if (norm === wanted || norm === wantedRev) {
+                        return normalizeTickerFields(tickers[key], wanted);
+                    }
+                    // Also try against raw variant strings
+                    if (rawVariants.includes(String(key)) || rawVariants.includes(String(key).toUpperCase())) {
+                        return normalizeTickerFields(tickers[key], wanted);
+                    }
+                    // Fuzzy: check tokens containment (both base and quote regardless of order)
+                    const tokenized = normalizePairKey(key).toUpperCase();
+                    if (tokenized.includes(wantBase) && tokenized.includes(wantQuote)) {
+                        return normalizeTickerFields(tickers[key], wanted);
+                    }
+                }
+                // Extra diagnostics for this pair
+                console.warn(`Ticker not found for ${wanted}. Example keys include:`, Object.keys(tickers).slice(0, 5));
+            }
+
+            // If tickers is an array, search for a pair field
+            if (Array.isArray(tickers)) {
+                for (const item of tickers) {
+                    const key = item.pair || item.symbol || item.market || '';
+                    const norm = normalizePairKey(key).toUpperCase();
+                    if (norm === wanted || norm === wantedRev) {
+                        return normalizeTickerFields(item, wanted);
+                    }
+                    if (rawVariants.includes(String(key)) || rawVariants.includes(String(key).toUpperCase())) {
+                        return normalizeTickerFields(item, wanted);
+                    }
+                    const tokenized = normalizePairKey(key).toUpperCase();
+                    if (tokenized.includes(wantBase) && tokenized.includes(wantQuote)) {
+                        return normalizeTickerFields(item, wanted);
+                    }
+                }
+            }
+            return null;
+        }
+
+        // Normalize varying field names into the UI's expected fields
+        function normalizeTickerFields(raw, normalizedPair) {
+            const [base, quote] = normalizedPair.split('_');
+            // Pick the best available fields
+            const last = raw.last ?? raw.close ?? raw.price ?? raw.latest ?? raw.last_price;
+            const change = raw.change ?? raw.percent_change ?? raw.percentChange ?? raw.change_24h ?? raw.price_change_percent;
+            const base_volume = raw.base_volume ?? raw.baseVolume ?? raw.volume ?? raw.volume_24h ?? raw.quoteVolume;
+            const high = raw.high ?? raw.high24h ?? raw.high_24h;
+            const low = raw.low ?? raw.low24h ?? raw.low_24h;
+
+            return {
+                last,
+                change: typeof change === 'string' ? parseFloat(change) : change,
+                base_volume,
+                high,
+                low,
+                base_symbol: base,
+                quote_symbol: quote,
+            };
+        }
+        
+        // Format pair for API
+        function formatPairForApi(pair) {
+            const [base, quote] = pair.split('_');
+            const formattedBase = base === 'BTS' ? base : `XBTSX.${base}`;
+            const formattedQuote = quote === 'BTS' ? quote : `XBTSX.${quote}`;
+            return `${formattedBase}_${formattedQuote}`;
+        }
+        
+        function formatNumber(num, decimals = 8) {
+            if (num === undefined || num === null) return 'N/A';
+            return parseFloat(num).toFixed(decimals).replace(/\.?0+$/, '');
+        }
+        
+        function getChangeClass(change) {
+            if (change > 0) return 'positive';
+            if (change < 0) return 'negative';
+            return '';
+        }
+        
+        function updateLastUpdated() {
+            const now = new Date();
+            document.getElementById('last-updated').textContent = 
+                `Last updated: ${now.toLocaleTimeString()}`;
+        }
+        
+        async function fetchPairData(pair) {
+            const container = document.getElementById(`pair-${pair}`);
+            const statusEl = container.querySelector('.pair-status');
+            const contentEl = container.querySelector('.pair-content');
+            
+            try {
+                // Show loading state
+                statusEl.className = 'pair-status';
+                statusEl.textContent = 'Loading...';
+                contentEl.innerHTML = '<div class="loading">Fetching data...</div>';
+
+                const summary = await fetchMarketData();
+                const ticker = getTickerFromSummary(summary, pair);
+                if (!ticker) {
+                    throw new Error(`No data available for ${pair}`);
+                }
+
+                lastData[pair] = ticker;
+                lastUpdateTimes[pair] = new Date();
+
+                // Update UI with market data
+                statusEl.className = 'pair-status status-active';
+                statusEl.textContent = 'Active';
+
+                const change = parseFloat(ticker.change) || 0;
+                const changeClass = getChangeClass(change);
+
+                contentEl.innerHTML = `
+                    <div class="market-data">
+                        <div class="price">
+                            <span class="price-value">${formatNumber(ticker.last)}</span>
+                            <span class="change ${changeClass}">${change > 0 ? '+' : ''}${formatNumber(change, 2)}%</span>
+                        </div>
+                        <div class="volume">24h Vol: ${formatNumber(ticker.base_volume, 2)} ${pair.split('_')[0]}</div>
+                        <div class="high-low">H: ${formatNumber(ticker.high)} | L: ${formatNumber(ticker.low)}</div>
+                    </div>
+                    <div class="market-url">
+                        <a href="${POOL_URLS[pair] || `https://ex.xbts.io/market/${pair.split('_').map(a => a === 'BTS' ? a : `XBTSX.${a}`).join('_')}`}" target="_blank">
+                            ${POOL_URLS[pair] ? 'View Pool on XBTS' : 'View on XBTS Exchange'}
+                        </a>
+                    </div>
+                    <div><a href="https://ex.xbts.io/market/${pair.replace('_', '/')}" target="_blank">Check on XBTS Exchange</a></div>
+                    <button onclick="refreshPair('${pair}')" class="btn btn-outline" style="margin-top: 10px;">
+                        Refresh
+                    </button>
+                `;
+                
+            } catch (error) {
+                console.error(`Error fetching ${pair}:`, error);
+                statusEl.className = 'pair-status status-inactive';
+                statusEl.textContent = 'Inactive';
+                
+                contentEl.innerHTML = `
+                    <div class="error">
+                        Error: ${error.message || 'Could not fetch market data'}
+                    </div>
+                    <div class="market-url">
+                        <a href="${POOL_URLS[pair] || `https://ex.xbts.io/market/${pair.split('_').map(a => a === 'BTS' ? a : `XBTSX.${a}`).join('_')}`}" target="_blank">
+                            ${POOL_URLS[pair] ? 'View Pool on XBTS' : 'Check on XBTS Exchange'}
+                        </a>
+                    </div>
+                    <button onclick="refreshPair('${pair}')" class="btn btn-outline" style="margin-top: 10px;">
+                        Retry
+                    </button>
+                `;
+            }
+        }
+        
+        function refreshPair(pair) {
+            // WebSocket-only: just reset status and wait for next live tick
+            setWaitingStatus(pair);
+        }
+        
+        function refreshAllPairs() {
+            PAIRS.forEach(pair => fetchPairData(pair));
+            updateLastUpdated();
+        }
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('pairs-container');
+            
+            // Create a card for each pair
+            PAIRS.forEach(pair => {
+                const pairEl = document.createElement('div');
+                pairEl.className = 'market-pair';
+                pairEl.id = `pair-${pair}`;
+                pairEl.innerHTML = `
+                    <div class="pair-header">
+                        <div class="pair-name">${POOL_NAMES[pair] || pair.replace('_', '/')}</div>
+                        <span class="pair-status">-</span>
+                    </div>
+                    <div class="pair-content"></div>
+                `;
+                container.appendChild(pairEl);
+                
+                // WebSocket-only: show waiting status until live data arrives
+                setWaitingStatus(pair);
+            });
+            
+            // Set up refresh button: just reset waiting state (no REST calls)
+            document.getElementById('refresh-all').addEventListener('click', () => {
+                PAIRS.forEach(setWaitingStatus);
+            });
+            
+            // Initial timestamp
+            updateLastUpdated();
+        });
+        
+        // Make refreshPair available globally for button clicks
+        window.refreshPair = refreshPair;
+    </script>
+</body>
+
+    <script>
+        // Function to check direct API access
+        async function checkDirectAPI() {
+            const resultEl = $('#direct-api-result');
+            const apiUrl = 'https://cmc.xbts.io/v2/tickers/NESS_BTS';
+            
+            try {
+                const response = await fetch(apiUrl);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const data = await response.json();
+                resultEl.html(`<pre class="success">${JSON.stringify(data, null, 2)}</pre>`);
+            } catch (error) {
+                resultEl.html(`<div class="error">Error accessing API: ${error.message}</div>`);
+            }
+        }
+        
+        // Function to update market data from WebSocket
+        function updateMarketData(marketData) {
+            if (!marketData) return;
+            try {
+                const pairsSeen = new Set();
+
+                // Case 1: marketData is an array of ticker objects
+                if (Array.isArray(marketData)) {
+                    marketData.forEach(t => handleOneTicker(t, pairsSeen));
+                }
+
+                // Case 2: marketData is an object keyed by symbol/pair
+                if (typeof marketData === 'object' && !Array.isArray(marketData)) {
+                    Object.entries(marketData).forEach(([key, t]) => {
+                        if (t && !t.symbol) t.symbol = key;
+                        handleOneTicker(t, pairsSeen);
+                    });
+                }
+
+                if (pairsSeen.size) updateLastUpdated();
+            } catch (e) {
+                console.error('updateMarketData error:', e, marketData);
+            }
+        }
+
+        function symbolToUiPair(symbol) {
+            if (!symbol) return '';
+            // Normalize and support variants like 'XBTSX.NESS_XBTSX.BTS', 'NESS_BTS', 'NESS/BTS'
+            const norm = normalizePairKey(symbol);
+            if (norm.includes('_')) return norm;
+            // If only one token, nothing we can do
+            return norm;
+        }
+
+        function handleOneTicker(ticker, pairsSeen) {
+            if (!ticker) return;
+            const pair = symbolToUiPair(ticker.symbol || ticker.pair || ticker.market);
+            if (!pair || !pair.includes('_')) return;
+
+            // Ensure fields present using normalizer
+            const normalized = normalizeTickerFields(ticker, pair);
+            updatePairUI(pair, normalized);
+            lastUpdateTimes[pair] = new Date();
+            pairsSeen.add(pair);
+        }
+        
+        // Helper function to update UI for a specific pair
+        function updatePairUI(pair, ticker) {
+            const container = document.getElementById(`pair-${pair}`);
+            if (!container) return;
+            
+            const statusEl = container.querySelector('.pair-status');
+            const contentEl = container.querySelector('.pair-content');
+            
+            if (!statusEl || !contentEl) return;
+            
+            const change = parseFloat(ticker.change || 0);
+            const changeClass = getChangeClass(change);
+            
+            // Format the data for display
+            const lastPrice = formatNumber(ticker.last);
+            const volume = formatNumber(ticker.base_volume, 2);
+            const high = formatNumber(ticker.high);
+            const low = formatNumber(ticker.low);
+            
+            // Update the UI
+            statusEl.className = 'pair-status status-active';
+            statusEl.textContent = 'Live';
+            
+            contentEl.innerHTML = `
+                <div class="price">
+                    <span class="price-value">${lastPrice}</span>
+                    <span class="change ${changeClass}">${change > 0 ? '+' : ''}${change}%</span>
+                </div>
+                <div class="volume">24h Vol: ${volume} ${ticker.base_symbol}</div>
+                <div class="high-low">
+                    <span>H: ${high}</span>
+                    <span>L: ${low}</span>
+                </div>
+            `;
+            
+            // If this is a pool, add the pool link
+            if (POOL_URLS[pair]) {
+                contentEl.innerHTML += `
+                    <div class="pool-link">
+                        <a href="${POOL_URLS[pair]}" target="_blank">View Pool</a>
+                    </div>
+                `;
+            }
+        }
+        
+        // Function to check web interface
+        async function checkWebInterface() {
+            const resultEl = $('#web-interface-result');
+            
+            try {
+                // This is a simplified check - in a real scenario, you'd need to handle CORS
+                const response = await fetch(`${XBTS_API}/markets/NESS_BTS/tickers`);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const data = await response.json();
+                resultEl.html(`<pre class="success">${JSON.stringify(data, null, 2)}</pre>`);
+            } catch (error) {
+                resultEl.html(`
+                    <div class="error">
+                        <p>Error accessing web interface: ${error.message}</p>
+                        <p>This is likely due to CORS restrictions. You can check the browser's developer tools (F12) for more details.</p>
+                        <p>Try visiting <a href="https://ex.xbts.io/market/NESS_BTS" target="_blank">XBTS Exchange</a> directly.</p>
+                    </div>
+                `);
+            }
+        }
+        
+        // Function to load available markets
+        async function loadAvailableMarkets() {
+            const resultEl = $('#available-markets');
+            
+            try {
+                const response = await fetch('https://cmc.xbts.io/v2/summary');
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const data = await response.json();
+                
+                // Extract and display markets containing NESS or NCH
+                const markets = Object.entries(data.tickers || {})
+                    .filter(([pair]) => pair.includes('NESS') || pair.includes('NCH'))
+                    .map(([pair, info]) => ({
+                        pair,
+                        last: info.last,
+                        volume: info.base_volume,
+                        url: info.url || '#'
+                    }));
+                
+                if (markets.length > 0) {
+                    let html = '<table border="1" cellpadding="5" cellspacing="0">';
+                    html += '<tr><th>Pair</th><th>Last Price</th><th>24h Volume</th><th>Link</th></tr>';
+                    
+                    markets.forEach(market => {
+                        html += `
+                            <tr>
+                                <td>${market.pair}</td>
+                                <td>${market.last}</td>
+                                <td>${market.volume}</td>
+                                <td><a href="${market.url}" target="_blank">View</a></td>
+                            </tr>
+                        `;
+                    });
+                    
+                    html += '</table>';
+                    resultEl.html(html);
+                } else {
+                    resultEl.html('No markets found containing NESS or NCH.');
+                }
+                
+            } catch (error) {
+                resultEl.html(`<div class="error">Error loading markets: ${error.message}</div>`);
+            }
+        }
+        
+        // Initialize WebSocket for real-time updates
+        function initWebSocket() {
+            if (socket) return;
+            
+            try {
+                socket = new WebSocket(XBTS_WS);
+                
+                socket.onopen = () => {
+                    console.log('WebSocket connected');
+                    // Subscribe to market data updates (try multiple channels for compatibility)
+                    const subs = [
+                    { method: 'subscribe', params: ['market.xbtsio.tickers'] },
+                    { method: 'subscribe', params: ['market.tickers'] },
+                    { method: 'subscribe', params: ['tickers'] }
+                ];
+                    subs.forEach(msg => socket.send(JSON.stringify(msg)));
+                };
+                
+                let msgCount = 0;
+                socket.onmessage = (event) => {
+                    try {
+                        const data = JSON.parse(event.data);
+                        if (msgCount < 5) {
+                            console.log('WS msg', ++msgCount, data);
+                        }
+                        // Heartbeats
+                        if (data.method === 'ping' || data.type === 'ping') {
+                            try { socket.send(JSON.stringify({ method: 'pong' })); } catch {}
+                            return;
+                        }
+                        // Common shapes
+                        if (Array.isArray(data)) return updateMarketData(data);
+                        if (data.params) return updateMarketData(data.params);
+                        if (data.data) return updateMarketData(data.data);
+                        if (data.tickers) return updateMarketData(data.tickers);
+                        if (data.result && data.result.tickers) return updateMarketData(data.result.tickers);
+                    } catch (e) {
+                        console.error('Error processing WebSocket message:', e);
+                    }
+                };
+                
+                socket.onclose = () => {
+                    console.log('WebSocket disconnected, reconnecting...');
+                    setTimeout(initWebSocket, 5000);
+                };
+                
+                socket.onerror = (error) => {
+                    console.error('WebSocket error:', error);
+                    if (socket) socket.close();
+                };
+            } catch (error) {
+                console.error('Failed to initialize WebSocket:', error);
+                // Fall back to polling if WebSocket fails
+                startPolling();
+            }
+        }
+        
+        // Polling mechanism
+        function startPolling() {
+            console.log('Starting polling...');
+            const pairs = ['NESS_BTS', 'NCH_BTS', 'NESS_NCH', 'NESS_SCH', 'NESS_DOGE', 'NESS_USDC'];
+            
+            // Initial fetch
+            updateAllPairs();
+            
+            // Set up polling
+            setInterval(updateAllPairs, 30000);
+            
+            async function updateAllPairs() {
+                console.log('Updating market data...');
+                try {
+                    const marketData = await fetchMarketData();
+                    if (marketData && marketData.tickers) {
+                        pairs.forEach(pair => {
+                            const ticker = marketData.tickers[pair];
+                            if (ticker) {
+                                updatePairUI(pair, ticker);
+                                lastUpdateTimes[pair] = new Date();
+                            }
+                        });
+                        updateLastUpdated();
+                    }
+                } catch (error) {
+                    console.error('Error updating market data:', error);
+                }
+            }
+        }
+        
+        function setWaitingStatus(pair) {
+            const container = document.getElementById(`pair-${pair}`);
+            if (!container) return;
+            const statusEl = container.querySelector('.pair-status');
+            const contentEl = container.querySelector('.pair-content');
+            statusEl.className = 'pair-status';
+            statusEl.textContent = 'Waiting for live data...';
+            contentEl.innerHTML = '<div class="loading">Listening to WebSocket feed...</div>';
+        }
+
+        // Initialize the page when loaded (WebSocket-only)
+        $(document).ready(function() {
+            // Initialize WebSocket
+            initWebSocket();
+
+            // Set waiting status for all tracked pairs
+            const pairs = ['NESS_BTS', 'NCH_BTS', 'NESS_NCH', 'NESS_SCH', 'NESS_DOGE', 'NESS_USDC', 'NESSNCHLP_BTS'];
+            pairs.forEach(setWaitingStatus);
+
+            // Refresh-all simply re-sets waiting state (no REST calls)
+            $('#refresh-all').on('click', function() {
+                pairs.forEach(setWaitingStatus);
+            });
+        });
+    </script>
+</body>
+</html>
