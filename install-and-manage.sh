@@ -126,6 +126,76 @@ step_open_ui() {
   open_url "http://localhost:5001"
 }
 
+# Create/repair parent-level metadata.json under the active user tentacles folder
+# and redeploy the BitShares tentacle there. Attempt a reload via Tentacles Manager if available.
+step_fix_parent_metadata() {
+  local PARENT_DIR="$USER_TENT_DIR"
+  local PARENT_META="$USER_TENT_DIR/metadata.json"
+  local DST_DIR="$BITSHARES_TENTACLE_DST"
+
+  info "Fixing parent-level metadata at: $PARENT_META"
+  mkdir -p "$PARENT_DIR"
+
+  cat > "$PARENT_META" << 'JSON'
+{
+  "version": "1.0.0",
+  "origin_package": "BitShares-CCXT-Bridge",
+  "tentacles-requirements": [
+    "requests>=2.25.0"
+  ],
+  "tentacles": ["BitSharesExchange"],
+  "tentacle-info": {
+    "BitSharesExchange": {
+      "name": "BitShares DEX Exchange",
+      "type": "Trading",
+      "subtype": "Exchange",
+      "version": "1.0.0",
+      "requirements": ["requests>=2.25.0"],
+      "config-schema": {
+        "bridge_url": {
+          "type": "string",
+          "default": "http://localhost:8787",
+          "title": "Bridge Server URL",
+          "description": "URL of the BitShares CCXT Bridge server"
+        }
+      },
+      "config-default-value": {
+        "bridge_url": "http://localhost:8787"
+      },
+      "developing": false,
+      "tests": []
+    }
+  }
+}
+JSON
+
+  ok "Written parent metadata.json"
+
+  # Re-deploy the tentacle folder to ensure latest content
+  if [ -d "$BITSHARES_TENTACLE_SRC" ]; then
+    info "Deploying BitShares tentacle to: $DST_DIR"
+    rm -rf "$DST_DIR"
+    cp -r "$BITSHARES_TENTACLE_SRC" "$PARENT_DIR/"
+    ok "Deployed BitShares tentacle"
+  else
+    warn "Source tentacle not found at: $BITSHARES_TENTACLE_SRC"
+  fi
+
+  # Verify required key exists in both locations
+  if grep -q "tentacles-requirements" "$PARENT_META"; then ok "Parent metadata contains tentacles-requirements"; else err "Parent metadata missing tentacles-requirements"; fi
+  if [ -f "$DST_DIR/metadata.json" ]; then
+    if grep -q "tentacles-requirements" "$DST_DIR/metadata.json"; then ok "Tentacle metadata contains tentacles-requirements"; else warn "Tentacle metadata missing tentacles-requirements"; fi
+  fi
+
+  # Try reloading via Tentacles Manager
+  if [ -x "$TENT_MGR_EXE" ]; then
+    info "Reloading tentacle via Tentacles Manager ..."
+    "$TENT_MGR_EXE" reload_tentacle bitshares_exchange || warn "Reload failed; restart OctoBot manually."
+  else
+    warn "Tentacles Manager not found at $TENT_MGR_EXE. Restart OctoBot to apply changes."
+  fi
+}
+
 print_menu() {
   echo ""
   echo "================= Install & Manage (Git Bash) ================="
@@ -138,8 +208,9 @@ print_menu() {
   echo "3) Install BitShares tentacle (copy .py to user tentacles)"
   echo "4) Start Bridge (here)"
   echo "5) Start OctoBot (here)"
-  echo "6) Status (Bridge/UI)"
-  echo "7) Open OctoBot UI"
+  echo "6) Fix metadata (write parent metadata.json + redeploy + try reload)"
+  echo "7) Status (Bridge/UI)"
+  echo "8) Open OctoBot UI"
   echo "0) Exit"
   echo "---------------------------------------------------------------"
 }
@@ -154,8 +225,9 @@ main() {
       3) step_copy_tentacle ;;
       4) step_start_bridge_here ;;
       5) step_start_octobot_here ;;
-      6) step_status ;;
-      7) step_open_ui ;;
+      6) step_fix_parent_metadata ;;
+      7) step_status ;;
+      8) step_open_ui ;;
       0) echo "Bye"; exit 0 ;;
       *) echo "Invalid choice" ;;
     esac
